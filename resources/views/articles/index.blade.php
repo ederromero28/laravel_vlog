@@ -23,7 +23,11 @@
                             <td class="p-4">{{ $article->author->name }}</td>
                             <td class="p-4">{{ $article->is_published ? 'Yes' : 'No' }}</td>
                             <td class="p-4">{{ $article->created_at->format('Y-m-d') }}</td>
-                            <td class="p-4"></td>
+                            <td class="p-4">
+                                <a href="{{ route('articles.edit', $article) }}" class="font-medium text-primary underline-offset-2 hover:underline focus:underline focus:outline-hidden dark:text-primary-dark">
+                                    Edit
+                                </a>
+                            </td>
                         </tr>
                     @empty
                         <tr class="text-center">

@@ -11,7 +11,7 @@ class UpdateArticleRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,9 @@ class UpdateArticleRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'title' => ['required', 'min:3','string', 'max:255'],
+            'content' => ['required', 'min:10', 'string', 'max:255'],
+            'is_published' => ['boolean'],
         ];
     }
 }

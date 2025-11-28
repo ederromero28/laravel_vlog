@@ -55,6 +55,9 @@
                 Create Article
             </button>
 
+            <a href="{{ route('articles.index') }}" class="whitespace-nowrap rounded-radius bg-red-600 border border-red-600 px-4 py-2 text-sm font-medium tracking-wide text-white transition hover:opacity-90 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 active:opacity-100 active:outline-offset-0 disabled:opacity-75 disabled:cursor-not-allowed dark:bg-red-700 dark:border-red-700">
+                Cancel
+            </a>
         </form>
     </div>
 </x-layouts.app>
