@@ -24,7 +24,7 @@ class ArticleController extends Controller
      */
     public function create()
     {
-        //
+        return view('articles.create');
     }
 
     /**
@@ -32,7 +32,12 @@ class ArticleController extends Controller
      */
     public function store(StoreArticleRequest $request)
     {
-        //
+        $validated = $request->validated();
+        $request->user()
+            ->articles()
+            ->create($validated);
+
+        return redirect()->route('articles.index');
     }
 
     /**

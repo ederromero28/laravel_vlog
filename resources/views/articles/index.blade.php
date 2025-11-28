@@ -1,5 +1,10 @@
-<x-layouts.app :title="__('Dashboard')">
+<x-layouts.app :title="__('Articles | List')">
     <div class="flex h-full w-full flex-1 flex-col gap-4 rounded-xl">
+
+        <a href="{{ route('articles.create') }}" type="button" class="w-40 whitespace-nowrap rounded-radius bg-primary border border-primary px-4 py-2 text-sm font-medium tracking-wide text-on-primary transition hover:opacity-75 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:opacity-100 active:outline-offset-0 disabled:opacity-75 disabled:cursor-not-allowed dark:bg-primary-dark dark:border-primary-dark dark:text-on-primary-dark dark:focus-visible:outline-primary-dark">
+            Create Article
+        </a>
+
         <div class="overflow-hidden w-full overflow-x-auto rounded-radius">
             <table class="w-full text-left text-sm text-on-surface dark:text-on-surface-dark">
                 <thead class=" bg-surface-alt text-sm text-on-surface-strong dark:bg-surface-dark-alt dark:text-on-surface-dark-strong">
