@@ -28,7 +28,7 @@
                 class="w-full rounded-radius bg-surface-alt px-2.5 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-75 dark:bg-surface-dark-alt/50 dark:focus-visible:outline-primary-dark"
                 rows="3"
                 placeholder="Type the Article's content"
-                >{{ old('content') }}</textarea>
+                >{{ old('content') }}</textarea> {{-- Comentario: aqui se pone el old para que no se borre lo que se coloca en el textarea --}}
                 @error('content')
                     <small class="pl-0.5 text-danger">Error: {{ $message }}</small>
                 @enderror
@@ -40,6 +40,7 @@
                     id="is_published"
                     type="checkbox"
                     value="1"
+                    @checked(old('is_published')) {{-- Comentario: directiva checked para que no se quite lo marcado -old --}}
                     name="is_published"
                     class="before:content[''] peer relative size-4 appearance-none overflow-hidden rounded-sm bg-surface-alt before:absolute before:inset-0 checked:before:bg-primary focus:outline-2 focus:outline-offset-2 focus:outline-outline-strong checked:focus:outline-primary active:outline-offset-0 disabled:cursor-not-allowed dark:bg-surface-dark-alt dark:checked:before:bg-primary-dark dark:focus:outline-outline-dark-strong dark:checked:focus:outline-primary-dark"
                     />
