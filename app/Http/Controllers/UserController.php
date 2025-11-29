@@ -14,7 +14,7 @@ class UserController extends Controller
     public function index()
     {
         return view('users.index',[
-            'users' => User::paginate(5)
+            'users' => User::paginate(10)
         ]);
     }
 
@@ -56,6 +56,8 @@ class UserController extends Controller
      */
     public function destroy(User $user)
     {
-        //
+        $user->delete();
+
+        return redirect()->route('users.index');
     }
 }

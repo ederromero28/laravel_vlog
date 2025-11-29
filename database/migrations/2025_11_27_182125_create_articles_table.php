@@ -13,9 +13,11 @@ return new class extends Migration
     {
         Schema::create('articles', function (Blueprint $table) {
             $table->id();
+
             $table->foreignId('author_id')->constrained(
                 table: 'users', column: 'id'
-            );
+            )->cascadeOnDelete();
+
             $table->string('title');
             $table->string('content');
             $table->boolean('is_published')->default(false);
