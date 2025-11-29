@@ -9,6 +9,7 @@
             <table class="w-full text-left text-sm text-on-surface dark:text-on-surface-dark">
                 <thead class=" bg-surface-alt text-sm text-on-surface-strong dark:bg-surface-dark-alt dark:text-on-surface-dark-strong">
                     <tr>
+                        <th scope="col" class="p-4 font-semibold">Article ID</th>
                         <th scope="col" class="p-4">Title</th>
                         <th scope="col" class="p-4">Author</th>
                         <th scope="col" class="p-4">Published</th>
@@ -19,22 +20,37 @@
                 <tbody class="divide-y divide-outline dark:divide-outline-dark">
                     @forelse ( $articles as $article )
                         <tr>
+                            <td class="p-4">{{ $article->id }}</td>
                             <td class="p-4">{{ $article->title }}</td>
                             <td class="p-4">{{ $article->author->name }}</td>
                             <td class="p-4">{{ $article->is_published ? 'Yes' : 'No' }}</td>
                             <td class="p-4">{{ $article->created_at->format('Y-m-d') }}</td>
-                            <td class="p-4 space-x-3">
+                            <td class="flex items-center p-4 space-x-3">
                                 <a href="{{ route('articles.edit', $article) }}" class="font-medium text-primary underline-offset-2 hover:underline focus:underline focus:outline-hidden dark:text-primary-dark">
                                     Edit
                                 </a>
                                 <a href="{{ route('articles.show', $article) }}" class="font-medium text-primary underline-offset-2 hover:underline focus:underline focus:outline-hidden dark:text-primary-dark">
                                     View
                                 </a>
+                                <form
+                                    method="POST"
+                                    action="{{ route('articles.destroy', $article) }}"
+                                    onsubmit="return confirm('Are you sure you want to delete this article?');"
+                                >
+                                    @csrf
+                                    @method('DELETE')
+                                    <button
+                                        type="submit"
+                                        class="cursor-pointer font-medium text-red-600 underline-offset-2 hover:underline focus:underline focus:outline-hidden dark:text-red-500"
+                                    >
+                                        Delete
+                                    </button>
+                                </form>
                             </td>
                         </tr>
                     @empty
                         <tr class="text-center">
-                            <td class="p-4" colspan="5">No Data</td>
+                            <td class="p-4" colspan="6">No Data</td>
                         </tr>
                     @endforelse
 

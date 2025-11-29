@@ -33,10 +33,25 @@
             </span>
             @endif
         </div>
-        <div class="mt-5">
+        <div class="flex items-center mt-4 space-x-4">
             <a href="{{ route('articles.edit', $article) }}" class="whitespace-nowrap rounded-radius bg-primary border border-primary px-4 py-2 text-sm font-medium tracking-wide text-on-primary transition hover:opacity-75 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:opacity-100 active:outline-offset-0 disabled:opacity-75 disabled:cursor-not-allowed dark:bg-primary-dark dark:border-primary-dark dark:text-on-primary-dark dark:focus-visible:outline-primary-dark">
                 Edit
             </a>
+                <form
+                    method="POST"
+                    action="{{ route('articles.destroy', $article) }}"
+                    onsubmit="return confirm('Are you sure you want to delete this article?');"
+                    >
+                    @csrf
+                    @method('DELETE')
+                    <button
+                    type="submit"
+                    class="cursor-pointer font-medium text-red-600 underline-offset-2 hover:underline focus:underline focus:outline-hidden dark:text-red-500"
+                    >
+                    Delete
+                    </button>
+                </form>
+
         </div>
     </article>
 </x-layouts.app>
